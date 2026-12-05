@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daunku — Konsultasi Kesehatan Tanaman Hias</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__in">
+      <a class="brand" href="#beranda" data-go="beranda">Daunku</a>
+      <nav aria-label="Navigasi utama">
+        <button data-go="beranda">Beranda</button>
+        <button data-go="konsultasi">Konsultasi</button>
+        <button data-go="basis">Basis Pengetahuan</button>
+        <button data-go="uji">Uji Skenario</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <!-- BERANDA -->
+    <section id="beranda" class="halaman">
+      <div class="hero">
+        <div>
+          <h1>Daun tanaman Anda sedang bermasalah?</h1>
+          <p class="lead">Daunku membantu menebak penyebabnya dari gejala yang Anda lihat, lengkap dengan alasan, tingkat keyakinan, dan langkah perawatan yang disarankan.</p>
+          <p><button class="btn btn--utama" data-go="konsultasi">Mulai konsultasi</button></p>
+        </div>
+        <svg class="hero__gambar" viewBox="0 0 220 220" role="img" aria-label="Ilustrasi daun dan pot">
+          <circle cx="110" cy="110" r="104" fill="#F5EBDD"/>
+          <path d="M110 150 C60 140 40 90 62 52 C98 62 118 100 110 150Z" fill="#A8B9A0"/>
+          <path d="M110 150 C160 140 182 98 160 60 C122 66 102 104 110 150Z" fill="#B9C8B1"/>
+          <path d="M110 150 C92 112 98 80 110 42 C124 80 128 112 110 150Z" fill="#8FA586"/>
+          <path d="M110 150 L110 62" stroke="#F5EBDD" stroke-width="2" fill="none"/>
+          <path d="M70 150 H150 L141 190 Q140 196 133 196 H87 Q80 196 79 190Z" fill="#D9A6A7"/>
+          <rect x="66" y="144" width="88" height="12" rx="5" fill="#C98F91"/>
+        </svg>
+      </div>
+
+      <div class="dua-kolom">
+        <div class="panel">
+          <h2>Cara menggunakan</h2>
+          <ol class="langkah">
+            <li>Buka menu <b>Konsultasi</b>, lalu isi nama tanaman.</li>
+            <li>Untuk tiap gejala yang terlihat, pilih seberapa yakin Anda. Gejala yang tidak terlihat biarkan “Tidak ada”.</li>
+            <li>Tekan <b>Diagnosa</b>. Sistem menampilkan dugaan penyebab, aturan yang dipakai, dan saran perawatan.</li>
+            <li>Gunakan <b>Konsultasi baru</b> atau menu <b>Uji Skenario</b> untuk mencoba kasus lain.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h2>Cara sistem bernalar</h2>
+          <p>Daunku adalah sistem pakar berbasis aturan JIKA–MAKA. Mesin <b>forward chaining</b> memulai dari gejala, memicu aturan satu per satu, dan menghasilkan kesimpulan antara sebelum sampai ke diagnosis. Setiap kesimpulan membawa nilai keyakinan (<b>Certainty Factor</b>) yang dihitung dari keyakinan Anda dan bobot pakar.</p>
+          <p class="catatan">Hasil bersifat prototipe akademik, bukan pengganti ahli tanaman.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONSULTASI -->
+    <section id="konsultasi" class="halaman" hidden>
+      <h1>Konsultasi</h1>
+      <p class="lead">Isi data tanaman dan gejala yang Anda amati.</p>
+      <div id="galat" class="galat" role="alert" hidden></div>
+      <form id="form" novalidate>
+        <div class="baris-atas">
+          <div class="field">
+            <label for="nama">Nama tanaman</label>
+            <input id="nama" type="text" maxlength="40" placeholder="contoh: Monstera" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="contoh">Muat contoh kasus</label>
+            <select id="contoh"><option value="">Pilih contoh…</option></select>
+          </div>
+        </div>
+        <div id="daftar-gejala"></div>
+        <div class="aksi">
+          <button type="submit" class="btn btn--utama">Diagnosa</button>
+          <button type="button" id="kosongkan" class="btn">Kosongkan form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- HASIL -->
+    <section id="hasil" class="halaman" hidden></section>
+
+    <!-- BASIS PENGETAHUAN -->
+    <section id="basis" class="halaman" hidden>
+      <h1>Basis pengetahuan</h1>
+      <p class="lead">Seluruh gejala, aturan, dan kesimpulan yang dipakai sistem. Data ini dibaca langsung dari <code>knowledge_base/rules.js</code>.</p>
+      <div id="isi-basis"></div>
+    </section>
+
+    <!-- UJI -->
+    <section id="uji" class="halaman" hidden>
+      <h1>Uji skenario</h1>
+      <p class="lead">Menjalankan sistem pada skenario baku dan membandingkan hasil yang diharapkan dengan hasil aktual.</p>
+      <p><button id="jalankan-uji" class="btn btn--utama">Jalankan semua uji</button> <span id="ringkas-uji" class="catatan"></span></p>
+      <div class="gulir"><table class="tabel" id="tabel-uji"></table></div>
+    </section>
+  </main>
+
+  <footer class="kaki">Daunku — Tugas Sistem Pakar, Universitas Pamulang. Prototipe akademik.</footer>
+
+  <script src="../knowledge_base/rules.js"></script>
+  <script src="../engine/inference_engine.js"></script>
+  <script src="../tests/test_cases.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
